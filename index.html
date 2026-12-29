@@ -1,1 +1,48 @@
-  <script type="module" src="app.js"></script>
+<section id="admin-login">
+  <h2>Hlalele Administrator Login</h2>
+
+  <form id="adminLoginForm">
+    <input
+      type="email"
+      id="adminEmail"
+      placeholder="Email address"
+      autocomplete="username"
+      required
+    >
+
+    <input
+      type="password"
+      id="adminPassword"
+      placeholder="Password"
+      autocomplete="current-password"
+      required
+    >
+
+    <button type="submit">Sign In</button>
+  </form>
+
+  <p id="loginMessage" role="status"></p>
+</section>
+
+<script>
+  document.getElementById("adminLoginForm")
+    .addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const email = document.getElementById("adminEmail").value;
+      const password = document.getElementById("adminPassword").value;
+
+      if (typeof window.signInAdmin !== "function") {
+        document.getElementById("loginMessage").textContent =
+          "Login service is unavailable.";
+        return;
+      }
+
+      const success = await window.signInAdmin(email, password);
+
+      document.getElementById("loginMessage").textContent =
+        success ? "Signed in successfully." : "Sign-in failed.";
+
+      document.getElementById("adminPassword").value = "";
+    });
+</script>  <script type="module" src="app.js"></script>
