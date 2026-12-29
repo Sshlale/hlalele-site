@@ -1,16 +1,19 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { getDatabase } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+import { initializeApp } from 'firebase/app';
+import { getDatabase } from 'firebase/database';
 
+// Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyCichKFVnUIgPn6ix5hvG-MYHzrAZPVyyI",
+  apiKey: "YOUR_API_KEY",
   authDomain: "reflected-song-429001-t7.firebaseapp.com",
   databaseURL: "https://reflected-song-429001-t7-default-rtdb.firebaseio.com",
   projectId: "reflected-song-429001-t7",
   storageBucket: "reflected-song-429001-t7.firebasestorage.app",
   messagingSenderId: "569130364078",
-  appId: "1:569130364078:web:1814a748366160bcc5913f",
-  measurementId: "G-KVPB2Z3R7W"
+  appId: "YOUR_APP_ID"
 };
 
+// Initialize Firebase
 const app = initializeApp(firebaseConfig);
+
+// Initialize Realtime Database and export it
 export const database = getDatabase(app);
